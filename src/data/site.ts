@@ -12,11 +12,24 @@ export const site = {
   currency: "MXN",
   locale: "es-MX",
   city: "Mexico",
-  /** Dias habiles estimados de entrega, se muestran al cliente */
-  deliveryMin: 7,
-  deliveryMax: 15,
-  freeShippingFrom: 599,
-  shippingFlat: 89,
+  /**
+   * Dias habiles estimados de entrega, se muestran al cliente.
+   *
+   * El pedido tiene TRES patas, no dos:
+   *   1. preparacion del proveedor (1 a 3 dias habiles)
+   *   2. transito internacional (6 a 12 dias habiles)
+   *   3. entrega nacional en Mexico (1 a 3 dias habiles)
+   *
+   * Antes se anunciaban 7 a 15 dias, que solo cubrian las dos primeras patas.
+   * Prometer menos de lo que se tarda es la forma mas rapida de perder una
+   * venta y de que el comprador reclame.
+   */
+  deliveryMin: 8,
+  deliveryMax: 18,
+  /** Pedido a partir del cual el envio va por cuenta de la tienda */
+  freeShippingFrom: 999,
+  /** Tarifa de envio cuando el pedido queda por debajo del umbral */
+  shippingFlat: 149,
   hours: "Lunes a viernes, 9:00 a 18:00 (hora del centro de Mexico)",
   responseTime: "Respondemos en menos de 24 horas habiles",
 

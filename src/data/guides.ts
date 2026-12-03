@@ -682,7 +682,7 @@ export const guides: Guide[] = [
         heading: "Por que no vendemos aerosoles",
         paragraphs: [
           "Los lubricantes en aerosol complican el envio y encarecen el producto por restricciones de transporte. Por eso en esta tienda vendemos la herramienta y el accesorio solido, y el lubricante lo consigues local sin pagar envio internacional.",
-          "Si prefieres la herramienta con mas versiones, el envio es internacional con guia rastreable y tarda de 7 a 15 dias habiles. Es un tiempo real, no una promesa de entrega inmediata.",
+          "Si prefieres la herramienta con mas versiones, el envio es internacional con guia rastreable y tarda de 8 a 18 dias habiles. Es un tiempo real, no una promesa de entrega inmediata.",
         ],
       },
       {
@@ -951,7 +951,7 @@ export const guides: Guide[] = [
       {
         heading: "Envio, tiempos y como pedir",
         paragraphs: [
-          "Todos los productos de la tienda se envian por courier internacional con guia rastreable, en un promedio de 7 a 15 dias habiles a todo Mexico. Como el regalo depende de una fecha, conviene tomar en cuenta ese tiempo y no la ultima semana.",
+          "Todos los productos de la tienda se envian por courier internacional con guia rastreable, en un promedio de 8 a 18 dias habiles a todo Mexico. Como el regalo depende de una fecha, conviene tomar en cuenta ese tiempo y no la ultima semana.",
           "Si el regalo tiene que llegar para una fecha fija, haz el pedido con tiempo de sobra y mandale a tu persona el numero de guia en cuanto lo recibas. Es el gesto que mas se agradece cuando se trata de un pedido que llega tarde.",
           "Si tienes duda de que modelo encaja, escribe antes de comprar: es mas barato confirmar la medida que devolver un paquete.",
         ],

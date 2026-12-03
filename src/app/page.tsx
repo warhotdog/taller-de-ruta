@@ -6,6 +6,7 @@ import { collections } from "@/data/collections";
 import { guides } from "@/data/guides";
 import { getFeaturedProducts } from "@/data/products";
 import { site } from "@/data/site";
+import { formatMXN } from "@/lib/format";
 import { socialMetadata } from "@/lib/social";
 
 export const metadata: Metadata = {
@@ -22,8 +23,8 @@ const trustPoints = [
     body: `Entre ${site.deliveryMin} y ${site.deliveryMax} dias habiles con guia rastreable.`,
   },
   {
-    title: "Envio gratis desde $599",
-    body: "En pedidos menores el envio es de $89 a cualquier estado.",
+    title: `Envio gratis desde ${formatMXN(site.freeShippingFrom)}`,
+    body: `En pedidos menores el envio es de ${formatMXN(site.shippingFlat)} a cualquier estado.`,
   },
   {
     title: "30 dias para devolucion",
@@ -141,7 +142,7 @@ export default function HomePage() {
               </div>
               <div>
                 <dt className="text-2xl font-bold text-cream">$0</dt>
-                <dd className="mt-1 text-xs text-muted">envio desde $599</dd>
+                <dd className="mt-1 text-xs text-muted">envio desde {formatMXN(site.freeShippingFrom)}</dd>
               </div>
             </dl>
           </div>

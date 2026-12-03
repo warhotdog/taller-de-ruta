@@ -5,8 +5,7 @@ import { site } from "@/data/site";
 import { formatMXN } from "@/lib/format";
 import { socialMetadata } from "@/lib/social";
 
-const DESCRIPTION =
-  "Tiempos de entrega reales, costo de envio y como rastrear tu pedido en Mexico. Envio gratis desde $599 MXN.";
+const DESCRIPTION = `Tiempos de entrega reales, costo de envio y como rastrear tu pedido en Mexico. Envio gratis desde ${formatMXN(site.freeShippingFrom)} MXN.`;
 
 export const metadata: Metadata = {
   title: "Envio y tiempos de entrega",
@@ -21,17 +20,20 @@ export const metadata: Metadata = {
 
 /**
  * El plazo total que se promete (site.deliveryMin a site.deliveryMax) se divide
- * en preparacion y transito. Estos numeros estan calculados para que las dos
+ * en TRES partes: preparacion con el proveedor, transito internacional y
+ * entrega nacional en Mexico. Estos numeros estan calculados para que las tres
  * partes SIEMPRE sumen el total anunciado: si se editan a mano y no cuadran,
  * la pagina se contradice sola.
  *
- *   1 (preparacion min) + 6 (transito min) = 7 dias habiles
- *   3 (preparacion max) + 12 (transito max) = 15 dias habiles
+ *   1 (preparacion min) + 6 (transito min) + 1 (nacional min) = 8 dias habiles
+ *   3 (preparacion max) + 12 (transito max) + 3 (nacional max) = 18 dias habiles
  */
 const PREP_MIN = 1;
 const PREP_MAX = 3;
-const TRANSIT_MIN = site.deliveryMin - PREP_MIN;
-const TRANSIT_MAX = site.deliveryMax - PREP_MAX;
+const NACIONAL_MIN = 1;
+const NACIONAL_MAX = 3;
+const TRANSIT_MIN = site.deliveryMin - PREP_MIN - NACIONAL_MIN;
+const TRANSIT_MAX = site.deliveryMax - PREP_MAX - NACIONAL_MAX;
 
 export default function ShippingPage() {
   return (
@@ -59,7 +61,7 @@ export default function ShippingPage() {
         <p>
           El tiempo total es de <strong>{site.deliveryMin} a {site.deliveryMax} dias
           habiles</strong> contados desde que confirmamos tu pago. Ese plazo se divide en
-          dos partes:
+          tres partes:
         </p>
         <ul>
           <li>
@@ -70,9 +72,17 @@ export default function ShippingPage() {
           </li>
           <li>
             <strong>
-              Transito ({TRANSIT_MIN} a {TRANSIT_MAX} dias habiles):
+              Transito internacional ({TRANSIT_MIN} a {TRANSIT_MAX} dias habiles):
             </strong>{" "}
-            el tiempo que tarda el paquete en llegar a tu domicilio.
+            el tiempo que tarda el paquete en llegar a Mexico. Es la parte mas
+            larga y la que no controlamos.
+          </li>
+          <li>
+            <strong>
+              Entrega nacional ({NACIONAL_MIN} a {NACIONAL_MAX} dias habiles):
+            </strong>{" "}
+            el traslado dentro de Mexico hasta tu domicilio, con la guia
+            rastreable que te compartimos.
           </li>
         </ul>
         <p>

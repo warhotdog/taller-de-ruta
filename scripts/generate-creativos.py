@@ -197,7 +197,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "No es tu celular, es la vibración. Tu celular no se gira solo: el motor te lo está moviendo.",
             "cuerpo": "Sostén el celular con la mano en el semáforo y siente el temblor en los dedos. Ese mismo temblor es el que hace que un soporte rígido afloje el teléfono a los 20 minutos. Este kit tiene amortiguación en el punto de unión, que es justo donde se absorbe el golpe. Sujeta por las cuatro esquinas y gira 360 grados para cambiar de vertical a horizontal sin desmontar.",
-            "cta": "Escribe por WhatsApp y te confirmamos si le queda a tu manubrio. Envío a todo México, 7 a 15 días hábiles.",
+            "cta": "Escribe por WhatsApp y te confirmamos si le queda a tu manubrio. Envío a todo México, 8 a 18 días hábiles.",
             "duracion": "18 s",
             "notas": "Graba el celular vibrando en el soporte y luego el mismo montaje sin amortiguación. Cierra con el kit en la mano.",
         },
@@ -215,7 +215,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "Si repartes todo el día, esto te cambia el día.",
             "cuerpo": "La ruta se ve en el celular, el pedido se escucha por el audífono y la app no se cae a media esquina. El soporte va en manubrio o en la base del espejo, según tu moto. Trae sujecador de cable para que el cargador no se desconecte cuando pasas un tope.",
-            "cta": "Mándanos WhatsApp con el modelo de tu moto y te decimos qué base va. 7 a 15 días hábiles.",
+            "cta": "Mándanos WhatsApp con el modelo de tu moto y te decimos qué base va. 8 a 18 días hábiles.",
             "duracion": "20 s",
             "notas": "Muestra el celular navegando en el soporte y la app corriendo. Cierra con el cable sujeto.",
         },
@@ -269,7 +269,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "Pantalla mojada y ya no ves la ruta. Y el agua siempre entra donde menos quieres.",
             "cuerpo": "Este soporte encierra el teléfono en una carcasa con sello y membrana sensible al tacto. La pantalla se usa desde adentro, sin sacar el celular. El cierre es de liberación rápida: lo bajas en dos segundos cuando llegas.",
-            "cta": "Escríbenos por WhatsApp. Envío a todo México, 7 a 15 días hábiles.",
+            "cta": "Escríbenos por WhatsApp. Envío a todo México, 8 a 18 días hábiles.",
             "duracion": "17 s",
             "notas": "Lluvia en pantalla, gotas en la membrana, mano abriendo y cerrando el cierre rápido.",
         },
@@ -287,7 +287,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "Va en el espejo, no te estorba el manubrio.",
             "cuerpo": "Si ya traes cosas montadas en el manubrio, la base de espejo es la opción que menos estorba. Queda a la altura de tu vista y gira para dejar el teléfono donde lo veas bien.",
-            "cta": "Escríbenos por WhatsApp y confirmamos compatibilidad. 7 a 15 días hábiles.",
+            "cta": "Escríbenos por WhatsApp y confirmamos compatibilidad. 8 a 18 días hábiles.",
             "duracion": "12 s",
             "notas": "Foto del soporte montado en el espejo real de una moto, con el celular navegando.",
         },
@@ -359,7 +359,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "La hebilla que la mantiene en su lugar.",
             "cuerpo": "Las fundas baratas solo se amarran con cordón y una noche de viento las deja en el suelo. Esta pasa por debajo de la moto con una correa y una hebilla. Eso es lo que hace la diferencia.",
-            "cta": "Escríbenos por WhatsApp. Tallas M, L, XL y XXL. 7 a 15 días hábiles.",
+            "cta": "Escríbenos por WhatsApp. Tallas M, L, XL y XXL. 8 a 18 días hábiles.",
             "duracion": "13 s",
             "notas": "Plano detalle de la hebilla cerrándose bajo la moto. Se nota el tirón de la correa.",
         },
@@ -377,7 +377,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "Si cargas peso en la espalda, la moto te lo cobra.",
             "cuerpo": "Cargar la mochila te cansa los hombros y te desestabiliza. Las alforjas bajan el centro de gravedad y reparten el peso a los lados. De 36 a 58 litros, con cubiertas impermeables y bandas elásticas incluidas.",
-            "cta": "Escríbenos por WhatsApp y te decimos si entran en tu modelo. 7 a 15 días hábiles.",
+            "cta": "Escríbenos por WhatsApp y te decimos si entran en tu modelo. 8 a 18 días hábiles.",
             "duracion": "19 s",
             "notas": "Muestra la mochila cargada en la espalda y después las alforjas montadas. Compara cómo se ven las luces traseras.",
         },
@@ -395,7 +395,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "Cartera, celular y documentos: secos y a la mano.",
             "cuerpo": "Esta bolsa se ajusta al muslo con correas regulables y se queda fija en el trayecto. Cuando te bajas, te la llevas contigo y no dejas nada en la moto. Cierre impermeable y compartimentos separados.",
-            "cta": "Escríbenos por WhatsApp. Envío a todo México, 7 a 15 días hábiles.",
+            "cta": "Escríbenos por WhatsApp. Envío a todo México, 8 a 18 días hábiles.",
             "duracion": "13 s",
             "notas": "Manos metiendo el celular en el compartimento y ajustando la correa del muslo.",
         },
@@ -413,7 +413,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "Cierre estanco, no una funda de lluvia.",
             "cuerpo": "Una funda de lluvia encima de la mochila deja entrar el agua por las costuras y por la espalda. Esta se enrolla sobre sí misma y sella: no hay cremallera por donde se filtre. Adentro entra una laptop de 15 pulgadas, con compartimento propio.",
-            "cta": "Escríbenos por WhatsApp y te ayudamos con el tamaño. 7 a 15 días hábiles.",
+            "cta": "Escríbenos por WhatsApp y te ayudamos con el tamaño. 8 a 18 días hábiles.",
             "duracion": "18 s",
             "notas": "Abre la mochila, mete la laptop, cierra el rollo y échale agua encima a propósito.",
         },
@@ -431,7 +431,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "El accesorio más útil de toda la lista, y de los más baratos.",
             "cuerpo": "Sujeta el casco cuando te bajas, la compra del día o la mochila. Seis ganchos de metal recubierto para que no rayen la pintura, y elástico que mantiene la tensión. Se enrolla y se guarda en cualquier hueco de la moto.",
-            "cta": "Escríbenos por WhatsApp. Envío a todo México, 7 a 15 días hábiles.",
+            "cta": "Escríbenos por WhatsApp. Envío a todo México, 8 a 18 días hábiles.",
             "duracion": "13 s",
             "notas": "Muestra el casco colgando de la red en la parrilla y cómo se enrolla para guardarla.",
         },
@@ -449,7 +449,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "La cadena limpia en cinco minutos, sin quitarte los guantes.",
             "cuerpo": "Con trapo quedan sucios los eslabones internos, que es donde importa. Este cepillo tiene cerdas en tres caras y abraza la cadena completa: le das vueltas a la rueda y trabaja solo. Las cerdas son de nailon, no de alambre, así que no dañan los o-rings.",
-            "cta": "Escríbenos por WhatsApp. 7 a 15 días hábiles.",
+            "cta": "Escríbenos por WhatsApp. 8 a 18 días hábiles.",
             "duracion": "14 s",
             "notas": "Cepillo trabajando sobre la cadena con la rueda girando. Primer plano de las cerdas en las tres caras.",
         },
@@ -467,7 +467,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "Si no te ven, no estás. De noche, lo que decide es la visibilidad.",
             "cuerpo": "La mayoría de los accidentes con moto pasa porque el otro conductor simplemente no te vio. El reflectivo no necesita batería ni instalación: refleja la luz de los faros que le apuntan. Se aplica en casco, horquilla, guardabarros o costados.",
-            "cta": "Escríbenos por WhatsApp y te digo dónde conviene ponerlos. 7 a 15 días hábiles.",
+            "cta": "Escríbenos por WhatsApp y te digo dónde conviene ponerlos. 8 a 18 días hábiles.",
             "duracion": "17 s",
             "notas": "Escena nocturna: los reflectivos en la moto y los faros de un auto pasándole al frente. Sin música fuerte, con el ruido de la moto.",
         },
@@ -485,7 +485,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "Personaliza tu moto sin marcas ajenas.",
             "cuerpo": "Pack de calcomanías genéricas para carenado, tanque o casco. Vinil resistente al agua y a los rayos UV, pensados para exterior. No vendemos logos de Honda, Yamaha, Italika ni ninguna otra marca registrada.",
-            "cta": "Escríbenos por WhatsApp y te decimos cómo se aplican. 7 a 15 días hábiles.",
+            "cta": "Escríbenos por WhatsApp y te decimos cómo se aplican. 8 a 18 días hábiles.",
             "duracion": "12 s",
             "notas": "Mano retirando la calcomanía del papel protector y pegándola en el carenado. Toma de antes y después.",
         },
@@ -503,7 +503,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "El cable naranja que salva tu horquilla.",
             "cuerpo": "El candado de disco se pone en segundos y cabe en cualquier bolsillo. El cable recordatorio va del candado al manubrio: si intentas arrancar, lo ves antes de romper la horquilla o de caerte. Viene con dos llaves y bolsa.",
-            "cta": "Escríbenos por WhatsApp. Ningún candado de este precio es inviolable, pero sí hace la diferencia. 7 a 15 días hábiles.",
+            "cta": "Escríbenos por WhatsApp. Ningún candado de este precio es inviolable, pero sí hace la diferencia. 8 a 18 días hábiles.",
             "duracion": "18 s",
             "notas": "Poner el candado, ver el cable tensado contra el manubrio, y el gesto de '¡uy, ya casi arranco!'.",
         },
@@ -521,7 +521,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "Herramienta suelta termina sonando, oxidada o perdida.",
             "cuerpo": "Este rollo la mantiene sujeta y ordenada, con separaciones elásticas para llaves y desarmadores. Es compacto: enrollado entra bajo el asiento de muchas motos o se cuelga de las defensas. La herramienta no viene incluida, es el organizador.",
-            "cta": "Escríbenos por WhatsApp. 7 a 15 días hábiles.",
+            "cta": "Escríbenos por WhatsApp. 8 a 18 días hábiles.",
             "duracion": "13 s",
             "notas": "Herramienta cayendo al suelo contra la misma herramienta ordenada en el rollo. Aclarar que la herramienta no viene incluida.",
         },
@@ -539,7 +539,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "El frío en las manos no viene solo de la temperatura, viene del viento que te golpea directo.",
             "cuerpo": "Estos protectores cortan ese flujo de aire y también la lluvia que te cae en los dedos. Se montan en el manubrio con abrazadera, sin modificar la moto. Además te protegen de piedras y de bichos en carretera.",
-            "cta": "Escríbenos por WhatsApp y te ayudamos a revisar el espacio en tu manubrio. 7 a 15 días hábiles.",
+            "cta": "Escríbenos por WhatsApp y te ayudamos a revisar el espacio en tu manubrio. 8 a 18 días hábiles.",
             "duracion": "17 s",
             "notas": "Manos en el manubrio con y sin protectores, sensación de viento. Graba de noche con el protector puesto.",
         },
@@ -557,7 +557,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "Hay pedidos que se sienten terminados y pedidos a los que les falta un detalle.",
             "cuerpo": "Este llavero de tela con el ribbon y argolla metalica cuelga de cualquier argolla sin que tengas que abrir la llave. Es de los detalles que mas se regalan y no pesan nada en la mochila.",
-            "cta": "Escríbenos por WhatsApp y te decimos de que colores hay. Envio a todo Mexico, 7 a 15 dias habiles.",
+            "cta": "Escríbenos por WhatsApp y te decimos de que colores hay. Envio a todo Mexico, 8 a 18 dias habiles.",
             "duracion": "14 s",
             "notas": "Llaves saliendo de la mochila y enganchandose del ribbon. Muestra los cinco colores en una sola toma.",
         },
@@ -575,7 +575,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "El candado evita que se lleven la moto. Lo que no evita es que la arrastren y la horquilla termine rota.",
             "cuerpo": "Este cable de metro y medio se enrosca en el arco del candado y se fija al manubrio. Con el candado puesto queda tenso y delata el intento de mover la moto antes de que la horquilla pague el dano.",
-            "cta": "Escríbenos por WhatsApp. Ningun candado de este precio es inviolable, pero si hace la diferencia. 7 a 15 dias habiles.",
+            "cta": "Escríbenos por WhatsApp. Ningun candado de este precio es inviolable, pero si hace la diferencia. 8 a 18 dias habiles.",
             "duracion": "17 s",
             "notas": "Poner el candado, tensar el cable contra el manubrio y el gesto de 'uy, ya casi arranco'. Aclarar que es un cable recordatorio, no una pieza de seguridad.",
         },
@@ -593,7 +593,7 @@ CREATIVOS: list[dict] = [
         "guion": {
             "gancho": "El asiento es la parte de la moto que mas sufre: se empapa, se agrieta con el sol y termina mojando tu ropa en los semaforos.",
             "cuerpo": "Esta funda sella con goma elastica alrededor, sin costuras por las que se filtre el agua, y se coloca en segundos. Al reves tambien sirve: en temporada de calor, el asiento quemado deja de quemarte las piernas.",
-            "cta": "Escríbenos por WhatsApp y te ayudamos a medir tu asiento. Envio a todo Mexico, 7 a 15 dias habiles.",
+            "cta": "Escríbenos por WhatsApp y te ayudamos a medir tu asiento. Envio a todo Mexico, 8 a 18 dias habiles.",
             "duracion": "15 s",
             "notas": "Funda colocada sobre el asiento, apretando la goma elastica. Mide el asiento en pantalla con la mano.",
         },
@@ -954,7 +954,7 @@ def render_creative(data: dict) -> Image.Image:
     draw_tracked(
         draw,
         (width / 2, foot_y),
-        "Envío a todo México  ·  7 a 15 días hábiles  ·  Guía rastreable",
+        "Envío a todo México  ·  8 a 18 días hábiles  ·  Guía rastreable",
         font(23, "regular"),
         MUTED,
         1,
@@ -978,7 +978,7 @@ def write_guiones() -> Path:
     lines.append("")
     lines.append("Copy y ritmo para grabar los videos de cada pieza.")
     lines.append("Reglas de la casa: español de Mexico, voz directa, sin marcas de terceros,")
-    lines.append("sin prometer entregas mas rapidas de lo real (7 a 15 dias habiles).")
+    lines.append("sin prometer entregas mas rapidas de lo real (8 a 18 dias habiles).")
     lines.append("")
 
     for index, data in enumerate(CREATIVOS, start=1):
@@ -1000,7 +1000,7 @@ def write_guiones() -> Path:
     lines.append("-" * 78)
     lines.append("")
     lines.append("REGLAS PARA TODOS LOS VIDEOS")
-    lines.append("- Cierra siempre con: 'Escribenos por WhatsApp' + 'Envio a todo Mexico, 7 a 15 dias habiles'.")
+    lines.append("- Cierra siempre con: 'Escribenos por WhatsApp' + 'Envio a todo Mexico, 8 a 18 dias habiles'.")
     lines.append("- No prometas entrega inmediata ni seguridad garantizada con ningun candado.")
     lines.append("- No aparezcan logos de Honda, Yamaha, Italika, Bajaj ni ninguna otra marca.")
     lines.append("- Si grabas con tu moto, no pongas placas legibles ni datos personales.")
