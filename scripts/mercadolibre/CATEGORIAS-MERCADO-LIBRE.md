@@ -1,8 +1,8 @@
 # Mercado Libre: categorias, planilla y publicacion
 
-Estado: **16 de 17 productos ya publicados en Mercado Libre** (planilla masiva
-subida y aceptada por ML). Este archivo deja el mapa final de categorias y lo
-que falta.
+Estado: **16 de 17 productos publicados en Mercado Libre** (planilla masiva
+subida, aceptada y con los 2 pendientes corregidos desde el editor de ML).
+Este archivo deja el mapa final de categorias y lo que falta.
 
 ## Las 13 categorias finales (hojas de la planilla)
 
@@ -63,10 +63,11 @@ planilla nueva**, llenar la hoja y volver a subir.
 
 ## Como se lleno la planilla
 
-`tools/llenar-planilla-ml.py` (fuera del repo, en la raiz del workspace).
+`tools/llenar-planilla-ml.py` (copia en el repo: `scripts/mercadolibre/llenar-planilla-ml.py`).
 
 ```
-python tools/llenar-planilla-ml.py mercadolibre/Publicar-plantilla.xlsx mercadolibre/Publicar-llena.xlsx
+python store/scripts/mercadolibre/llenar-planilla-ml.py \
+       mercadolibre/Publicar-plantilla.xlsx mercadolibre/Publicar-llena.xlsx
 ```
 
 Aprendizajes de la plantilla de ML (importantes si se vuelve a llenar):
@@ -77,6 +78,11 @@ Aprendizajes de la plantilla de ML (importantes si se vuelve a llenar):
   (la fila 7 es de instrucciones) y en la **fila 7** en las demas.
 - Las columnas con **lista desplegable** solo aceptan valores de la lista (la
   lista esta en la hoja `extra info`). El script valida cada valor.
+- **`Código universal de producto`**: si la columna NO tiene lista desplegable,
+  ML la valida como GTIN numerico de 8-14 digitos y rechaza el texto
+  "El producto no tiene código registrado" (asi fallo la hoja "Soportes para
+  Celulares"). En ese caso se deja **vacio**. Si tiene lista, si se escribe el
+  texto.
 - La columna **Fotos** viene con una FORMULA (dice "este producto cuenta con
   las imagenes del catalogo"). Se **reemplaza** por las URLs propias separadas
   por `;`. Las formulas que si deja ML (Cargo por venta, BUYBOX_FORMULA) no se
@@ -89,6 +95,38 @@ Aprendizajes de la plantilla de ML (importantes si se vuelve a llenar):
 - La **Marca** (`Taller de Ruta`) no aparece en la lista desplegable de algunas
   hojas (ML solo sugiere marcas de catalogo). En ML la marca es texto libre y
   si se acepta.
+
+## Cuando ML rechaza 2 productos: el editor masivo
+
+ML manda un correo **"Creaste algunas publicaciones, pero te quedan productos
+por revisar"** con un boton **"Revisar y publicar"** que abre
+`vendedores.mercadolibre.com.mx/bulk-manager?draftId=<id>`. Ahi se ven las
+pestanas **Procesados / Con errores o incompletos / Listos para publicar /
+Publicados** y se corrige celda por celda (el mismo error aparece con el
+icono rojo y su tooltip). Despues: seleccionar las filas -> **Publicar
+productos**.
+
+Trucos de ese editor:
+
+- El campo se borra con `focus()` + `select()` en el input y luego la tecla
+  `Delete`. Un `fill` con "" no lo registra.
+- Las validaciones se recalculan al guardar: recargar para ver el estado real.
+- **Cada planilla se puede subir una sola vez**, asi que si se quiere volver a
+  subir hay que descargar una planilla nueva (y volver a elegir las categorias).
+
+## Estado de las publicaciones
+
+ML deja los anuncios nuevos **"Inactiva"** con el aviso *"La pausamos
+temporalmente porque estamos verificando que tu foto se haya cargado
+correctamente"* y **"Pendientes por corregir / Inactivas por incumplir
+políticas"**. Es la revision estandar de ML para anuncios de una cuenta
+nueva: se activan solos cuando aprueba las fotos. Las fotos sirven desde
+`https://store-lake-iota.vercel.app/mercadolibre/fotos/` (48 URLs verificadas
+con HTTP 200), no hizo falta subirlas al Gestor de fotos.
+
+Comision que ML muestra por anuncio (es la que se descuenta de la venta):
+$15.48 en el cable de $129, $89.85 en el kit de $599, $70.35 en el soporte
+de $469. Es la comision clasica de ML (15%), no un costo extra.
 
 ## Fotos
 
@@ -114,10 +152,10 @@ falta subirlas al Gestor de fotos.
 ## Aviso importante: Mercado Envios y el envio desde China
 
 ML solo ofrece "Mercado Envios" y calcula el costo de envio con el peso y las
-medidas declaradas: para un llavero sale **$3.38** al comprador, pero el costo
-real de mandar ese producto desde China a Mexico es **$149**. Ademas, Mercado
-Envios exige despachar desde una direccion nacional: hoy el flujo real es
-AliExpress -> cliente final, que Mercado Envios no cubre.
+medidas declaradas: para el llavero de $149 el comprador paga **$3.38** de
+envio, pero el costo real de mandar ese producto desde China a Mexico es
+**$149**. Ademas, Mercado Envios exige despachar desde una direccion nacional:
+hoy el flujo real es AliExpress -> cliente final, que Mercado Envios no cubre.
 
 Antes de dejar las publicaciones activas hay que decidir:
 
@@ -127,3 +165,7 @@ Antes de dejar las publicaciones activas hay que decidir:
    real.
 3. **Dejar las publicaciones en pausa** y reactivarlas cuando haya ruta de
    entrega compatible (ML permite pausar y reactivar sin perder el anuncio).
+
+Ojo: los 2 soportes de celular quedaron con "Ofreces envio gratis" (ML lo
+puso por defecto al corregir el GTIN) y los otros 14 con "A cargo del
+comprador". Conviene igualarlos.

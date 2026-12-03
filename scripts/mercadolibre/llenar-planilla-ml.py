@@ -530,6 +530,13 @@ def main():
                             avisos.append(
                                 f"{hoja} / {nombre}: '{valor}' NO esta en la lista {validos[:8]}")
                             continue
+                elif key(nombre) == key("c\u00f3digo universal de producto"):
+                    # sin lista desplegable, ML valida este campo como GTIN
+                    # numerico de 8-14 digitos y rechaza el texto: se deja vacio
+                    avisos.append(
+                        f"{hoja}: 'codigo universal de producto' sin lista desplegable "
+                        f"-> se deja vacio (ML solo admite 8-14 digitos)")
+                    continue
                 ws.cell(row=r, column=c).value = valor
 
             resumen.append((hoja, r, titulo, precio, spec["color"]))
