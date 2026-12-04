@@ -35,3 +35,7 @@ Thumbs.db
 # Python
 __pycache__/
 *.pyc
+# URL de la preferencia de prueba de  (no va al repo)
+.env.prueba.url
+# Env de produccion descargado con ercel env pull (tiene secretos)
+.env.vercel.local

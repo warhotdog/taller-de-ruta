@@ -32,6 +32,14 @@ export type Product = {
   reviews: number;
   available: boolean;
   featured: boolean;
+  /**
+   * Producto invisible en la tienda (pruebas tecnicas).
+   *
+   * No aparece en el catalogo, ni en la portada, ni en el sitemap, pero si
+   * se puede agregar al carrito y pagar: sirve para validar el checkout sin
+   * ensuciar el catalogo.
+   */
+  hidden?: boolean;
 };
 
 export const MARGIN_FLOOR = 0.55;

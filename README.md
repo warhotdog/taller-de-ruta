@@ -264,6 +264,8 @@ Estos son los puntos abiertos, en orden de importancia:
    MXN o conseguir el costo por debajo de 495 MXN.
 4. **Correo de confirmacion automatico.** Al cliente y a ti. (Hoy el pedido
    queda en el panel de pedidos y en el log; no sale ningun correo.)
+   La variable `ORDER_NOTIFICATION_EMAIL` esta en `.env.example` pero el codigo
+   todavia no la usa.
 6. **Google Search Console y Analytics.** Para medir trafico organico desde el
    dia uno.
 7. **Aviso de privacidad.** No esta incluido; es obligatorio en Mexico si

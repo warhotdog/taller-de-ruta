@@ -981,10 +981,46 @@ export const products: Product[] = [
     available: true,
     featured: false,
   },
+  // ---------------------------------------------------------------------------
+  // PRODUCTO DE PRUEBA DE PAGO (temporal)
+  //
+  // Existe solo para validar el checkout de punta a punta con un cargo real
+  // de $1 (preferencia de Mercado Pago -> webhook -> pedido guardado -> pagina
+  // de gracias). Se borra en cuanto la prueba salda bien.
+  //
+  // No aparece en el catalogo porque la pagina de producto pide un `slug` que
+  // este en la lista, pero el carrito se arma con este slug por localStorage.
+  // ---------------------------------------------------------------------------
+  {
+    slug: "prueba-de-pago-1-mxn",
+    name: "Prueba de pago (producto temporal)",
+    shortName: "Prueba de pago $1",
+    collection: "pruebas",
+    role: "catalogo",
+    price: 1,
+    costMXN: 1,
+    badge: "Temporal",
+    summary:
+      "Producto temporal de $1 para comprobar que el pago en linea funciona de punta a punta.",
+    description: [
+      "Este producto es una prueba tecnica del sistema de pago. Se elimina en cuanto se valida el flujo completo.",
+    ],
+    features: ["Prueba de checkout y webhook"],
+    specs: [{ label: "Precio", value: "$1 MXN" }],
+    faq: [],
+    keywords: ["prueba de pago"],
+    shippingNote: "Producto de prueba: envio sin costo.",
+    image: "/productos/kit-soporte-antivibracion-360.jpg",
+    rating: 0,
+    reviews: 0,
+    available: true,
+    featured: false,
+    hidden: true,
+  },
 ];
 
 export function getAllProducts(): Product[] {
-  return products;
+  return products.filter((product) => !product.hidden);
 }
 
 export function getProduct(slug: string): Product | undefined {
@@ -992,11 +1028,13 @@ export function getProduct(slug: string): Product | undefined {
 }
 
 export function getProductsByCollection(collectionSlug: string): Product[] {
-  return products.filter((product) => product.collection === collectionSlug);
+  return getAllProducts().filter(
+    (product) => product.collection === collectionSlug,
+  );
 }
 
 export function getFeaturedProducts(): Product[] {
-  return products.filter((product) => product.featured);
+  return getAllProducts().filter((product) => product.featured);
 }
 
 export function getRelatedProducts(slug: string, limit = 4): Product[] {
@@ -1014,5 +1052,5 @@ export function getRelatedProducts(slug: string, limit = 4): Product[] {
 }
 
 export function getProductSlugs(): string[] {
-  return products.map((product) => product.slug);
+  return getAllProducts().map((product) => product.slug);
 }

@@ -75,8 +75,16 @@ export type OrderTotals = {
 export function computeTotals(resolved: ResolvedLine[]): OrderTotals {
   const subtotal = resolved.reduce((sum, line) => sum + line.subtotal, 0);
   const itemCount = resolved.reduce((sum, line) => sum + line.qty, 0);
+
+  // Un carrito con productos de prueba (invisibles en la tienda) no paga
+  // envio: sirve para validar el cobro sin montar un pedido real.
+  const soloPruebas =
+    resolved.length > 0 && resolved.every((line) => line.product.hidden);
+
   const shipping =
-    subtotal === 0 || subtotal >= FREE_SHIPPING_FROM ? 0 : FLAT_SHIPPING;
+    subtotal === 0 || soloPruebas || subtotal >= FREE_SHIPPING_FROM
+      ? 0
+      : FLAT_SHIPPING;
 
   return { subtotal, shipping, total: subtotal + shipping, itemCount };
 }
