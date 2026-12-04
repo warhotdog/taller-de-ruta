@@ -212,6 +212,41 @@ de retorno del pago.
   nunca llega al navegador. `.env.local` esta en `.gitignore`.
 - **Paginas de pago fuera del indice:** `/carrito` y `/checkout/` estan
   bloqueadas en `robots.txt`.
+- **Pedidos con almacenamiento durable:** en produccion los pedidos se guardan
+  en **Vercel Blob** (`pedidos/<id>.json`), no en el filesystem del proyecto.
+  Antes se escribian en `/tmp`, que es efimero: un pedido pagado se perdia en
+  el siguiente redeploy. Un blob por pedido evita ademas que dos ventas
+  simultaneas se pisen entre si. En local se sigue usando
+  `data/orders.jsonl`.
+- **`/api/pedidos` con token:** la API interna expone nombre, telefono y
+  direccion del cliente, asi que en produccion exige `ORDERS_API_TOKEN`
+  (cabecera `x-orders-token`, query `?token=` o `Authorization: Bearer`). Sin
+  esa variable definida la API queda abierta, que es lo comodo en desarrollo.
+
+---
+
+## Pedidos: donde viven y como se consultan
+
+| Entorno | Donde se guarda | Como se consulta |
+|---|---|---|
+| Local | `store/data/orders.jsonl` | `GET /api/pedidos` |
+| Produccion | Vercel Blob (store `pedidos`, privado) | `GET /api/pedidos` |
+
+Variables de entorno en produccion:
+
+- `BLOB_READ_WRITE_TOKEN`, `BLOB_STORE_ID`: acceso al Blobstore.
+- `ORDERS_API_TOKEN`: token de operacion de la API de pedidos.
+
+Ejemplo:
+
+```
+curl -H "x-orders-token: $ORDERS_API_TOKEN" \
+  https://store-lake-iota.vercel.app/api/pedidos
+```
+
+El webhook de Mercado Pago (`/api/webhook/mercadopago`) guarda el pedido
+cuando el pago queda `approved`. Si el pago no esta aprobado solo se registra
+en el log.
 
 ---
 
@@ -227,9 +262,8 @@ Estos son los puntos abiertos, en orden de importancia:
 3. **Revisar el precio de las alforjas.** Con el costo asumido de 520 MXN da
    52.7% de margen bruto, por debajo del piso de 55%. Opciones: subir a 1199+
    MXN o conseguir el costo por debajo de 495 MXN.
-4. **Agregar base de datos de pedidos.** Hoy los pedidos solo viven en el log
-   del servidor y en el panel de Mercado Pago.
-5. **Correo de confirmacion automatico.** Al cliente y a ti.
+4. **Correo de confirmacion automatico.** Al cliente y a ti. (Hoy el pedido
+   queda en el panel de pedidos y en el log; no sale ningun correo.)
 6. **Google Search Console y Analytics.** Para medir trafico organico desde el
    dia uno.
 7. **Aviso de privacidad.** No esta incluido; es obligatorio en Mexico si

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { isAuthorized } from "@/lib/admin-auth";
 import {
   getOrder,
   ORDER_STATUSES,
@@ -20,11 +21,15 @@ type RouteContext = { params: Promise<{ id: string }> };
  * GET   /api/pedidos/TDR-XXXX-XXXX  -> la orden
  * PATCH /api/pedidos/TDR-XXXX-XXXX  -> actualiza estado / guia / notas
  *
- * TODO(auth): igual que /api/pedidos, este endpoint esta abierto.
- * Ponerlo detras de la sesion del administrador antes de produccion.
+ * Requiere el token de operacion (`ORDERS_API_TOKEN`) en produccion: la
+ * respuesta trae datos personales del cliente.
  */
-export async function GET(_request: Request, context: RouteContext) {
+export async function GET(request: Request, context: RouteContext) {
   try {
+    if (!isAuthorized(request)) {
+      return NextResponse.json({ error: "No autorizado." }, { status: 401 });
+    }
+
     const { id } = await context.params;
     const order = await getOrder(id);
 
@@ -54,6 +59,10 @@ export async function GET(_request: Request, context: RouteContext) {
  */
 export async function PATCH(request: Request, context: RouteContext) {
   try {
+    if (!isAuthorized(request)) {
+      return NextResponse.json({ error: "No autorizado." }, { status: 401 });
+    }
+
     const { id } = await context.params;
 
     let body: unknown;

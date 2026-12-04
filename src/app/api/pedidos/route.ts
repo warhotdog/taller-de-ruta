@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { isAuthorized } from "@/lib/admin-auth";
 import { listOrders, ORDER_STATUSES, type OrderStatus } from "@/lib/orders";
 
 export const runtime = "nodejs";
@@ -11,12 +12,15 @@ export const dynamic = "force-dynamic";
  * GET /api/pedidos            -> todas las ordenes (mas recientes primero)
  * GET /api/pedidos?estado=paid&limite=20 -> filtradas
  *
- * TODO(auth): este endpoint esta abierto. Antes de usarlo en produccion
- * hay que meterlo detras de la sesion del administrador (o de un token)
- * porque expone datos personales del cliente (nombre, telefono y direccion).
+ * En produccion exige el token de operacion (`ORDERS_API_TOKEN`), porque la
+ * respuesta trae nombre, telefono y direccion del cliente.
  */
 export async function GET(request: Request) {
   try {
+    if (!isAuthorized(request)) {
+      return NextResponse.json({ error: "No autorizado." }, { status: 401 });
+    }
+
     const url = new URL(request.url);
     const estadoParam = url.searchParams.get("estado");
     const limiteParam = url.searchParams.get("limite");

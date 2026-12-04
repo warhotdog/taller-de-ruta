@@ -19,6 +19,13 @@ import { existsSync } from "node:fs";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
+import {
+  blobEnabled,
+  blobFetchOrder,
+  blobFetchOrders,
+  blobPutOrder,
+} from "@/lib/orders-blob";
+
 export type OrderStatus =
   /** pedido registrado que aun no paga (se cierra por WhatsApp) */
   | "pendiente_pago"
@@ -355,6 +362,28 @@ export async function appendOrder(order: StoreOrder): Promise<StoreOrder> {
     throw new Error("No se pudo guardar la orden: falta el id.");
   }
 
+  // En produccion los pedidos viven en Vercel Blob (el filesystem es efimero).
+  if (blobEnabled()) {
+    const current = normalizeOrder(await blobFetchOrder(normalized.id));
+
+    if (!current) {
+      await blobPutOrder(normalized);
+      return normalized;
+    }
+
+    const merged: StoreOrder = {
+      ...current,
+      ...normalized,
+      id: current.id,
+      createdAt: current.createdAt,
+      customer: { ...current.customer, ...normalized.customer },
+      supplier: { ...current.supplier, ...normalized.supplier },
+    };
+
+    await blobPutOrder(merged);
+    return merged;
+  }
+
   return withLock(async () => {
     const orders = await readAll();
     const index = orders.findIndex((entry) => entry.id === normalized.id);
@@ -386,6 +415,10 @@ export async function getOrder(id: string): Promise<StoreOrder | undefined> {
   const wanted = id.trim();
   if (!wanted) return undefined;
 
+  if (blobEnabled()) {
+    return normalizeOrder(await blobFetchOrder(wanted));
+  }
+
   const orders = await readAll();
   return orders.find((order) => order.id === wanted);
 }
@@ -394,7 +427,15 @@ export async function getOrder(id: string): Promise<StoreOrder | undefined> {
 export async function listOrders(
   options: ListOrdersOptions = {},
 ): Promise<StoreOrder[]> {
-  const orders = await readAll();
+  let orders: StoreOrder[];
+
+  if (blobEnabled()) {
+    orders = (await blobFetchOrders())
+      .map((raw) => normalizeOrder(raw))
+      .filter((order): order is StoreOrder => order !== undefined);
+  } else {
+    orders = await readAll();
+  }
 
   let result = orders;
   if (options.status) {
@@ -424,6 +465,26 @@ export async function updateOrder(
 ): Promise<StoreOrder | undefined> {
   const wanted = id.trim();
   if (!wanted) return undefined;
+
+  if (blobEnabled()) {
+    const current = normalizeOrder(await blobFetchOrder(wanted));
+    if (!current) return undefined;
+
+    const next: StoreOrder = {
+      ...current,
+      ...patch,
+      id: current.id,
+      createdAt: current.createdAt,
+      status: patch.status ?? current.status,
+      items: patch.items ?? current.items,
+      notes: patch.notes ?? current.notes,
+      customer: { ...current.customer, ...(patch.customer ?? {}) },
+      supplier: { ...current.supplier, ...(patch.supplier ?? {}) },
+    };
+
+    await blobPutOrder(next);
+    return next;
+  }
 
   return withLock(async () => {
     const orders = await readAll();
